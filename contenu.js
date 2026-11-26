@@ -29,14 +29,20 @@ const POUR = "Chaque jour, un peu de beau à partager";
 
 const MESSAGE_BIENVENUE =
   "Bienvenue dans ton calendrier de l’Avent du beau.\n\n" +
-  "Du 1er au 25 décembre, je partage avec toi chaque jour quelque chose que je trouve beau : une image, une musique, quelques mots.\n\n";
+  'Du 1er au 25 décembre, je partage avec toi chaque jour quelque chose que je trouve "beau" et qui me font penser à toi : une image, une musique, quelques mots.\n\n' +
+  "Je te l'ai souvent dis, mais je le redis parce qu'il y a des choses qui doivent etre (re)dites. J'ai l'impression d'avoir redécouvert le beau. En moi, mais d'être en capacité de le voir de nouveau partout, depuis toi. Merci";
 
 const CADEAUX = [
   /* 1 */ {
     type: "texte",
-    titre: "Pour commencer",
+    titre: "Põe quanto És no Mínimo que Fazes, de Ricardo Reis",
     texte:
-      "Le beau, ce n’est pas forcément grand. C’est une lumière sur un mur, un rire dans la rue, une chanson au bon moment.\nPendant 25 jours, je t’en offre un petit morceau.",
+      "Para ser grande, sê inteiro: nada\n\n" +
+      "Teu exagera ou exclui.\n\n" +
+      "Sê todo em cada coisa. Põe quanto és\n\n" +
+      "No mínimo que fazes.\n\n" +
+      "Assim em cada lago a lua toda\n\n" +
+      "Brilha, porque alta vive\n\n",
   },
   /* 2 */ {
     type: "texte",
@@ -131,7 +137,8 @@ const CADEAUX = [
     type: "image",
     titre: "Une composition",
     image: "images/traboule.jpeg",
-    texte: "Pour le simple plaisir des formes.",
+    texte:
+      "Cette traboule à Lyon que j'adore. Pour le simple plaisir des formes.",
   },
   /* 18 */ {
     type: "texte",
