@@ -28,10 +28,8 @@
 
 const ANNEE = 2026;
 
-const POUR = "Chaque jour, un peu de beau à partager";
-
 const MESSAGE_BIENVENUE =
-  "Salut Julie <3 \n.Bienvenue dans ton calendrier de l’Avent du beau.\n\n" +
+  "Salut Julie <3\nBienvenue dans ton calendrier de l’Avent du beau.\n\n" +
   'Du 1er au 25 décembre, je partage avec toi chaque jour quelque chose que je trouve "beau" et qui me fait penser à toi : une image, une musique, quelques mots.\n\n' +
   "Je te l'ai souvent dit, mais je le redis parce qu'il y a des choses qui doivent être (re)dites. J'ai l'impression d'avoir redécouvert le beau en moi, mais aussi d'être en capacité de le voir de nouveau partout, depuis toi. Merci.";
 
@@ -48,10 +46,10 @@ const CADEAUX = [
       "Brilha, porque alta vive\n",
   },
   /* 2 */ {
-    type: "texte",
-    titre: "L’heure dorée",
-    texte:
-      "Je suis frappée tous les jours par le soleil bas qui rend tout doré : les façades, les visages, même les trottoirs.\nJe relève la tête et inspire ce froid et ce beau.",
+    type: "musique",
+    titre: "La Vita, Beverly Glenn-Copeland",
+    lien: "https://open.spotify.com/track/5967j43Fh9iAzscfmxipk8?si=SSWJb4bPRraSLTyJK6cXAw&utm_source=whatsapp&sci=spotify%3Acard-config%3A1blRs6uEMZMBdORRqBGPiJ",
+    texte: "Envoutant, a écouter et laisser le coeur battre le rythme.",
   },
   /* 3 */ {
     type: "image",
@@ -61,15 +59,15 @@ const CADEAUX = [
   },
   /* 4 */ {
     type: "texte",
+    titre: "L’heure dorée",
+    texte:
+      "Je suis frappée tous les jours par le soleil bas qui rend tout doré : les façades, les visages, les trottoirs.\nJe relève la tête et inspire ce froid et ce beau.",
+  },
+  /* 5 */ {
+    type: "texte",
     titre: "Un mot",
     texte:
       "Un mot que je trouve beau : Crepúsculo. Il marche en français aussi. C'est un mot qui crépite un peu comme le bruit du bois dans une cheminée.",
-  },
-  /* 5 */ {
-    type: "musique",
-    titre: "Chega de saudade, Carlos Jobim",
-    lien: "https://open.spotify.com/intl-fr/track/3vNwY4KaBRnJP4G6UBJPZH?si=adf35e7004044101",
-    texte: "Une chanson qui veut mettre fin à la saudade.",
   },
   /* 6 */ {
     type: "texte",
@@ -80,6 +78,12 @@ const CADEAUX = [
     type: "texte",
     titre: "Les choses simples",
     texte: "todo",
+  },
+  /* 12 */ {
+    type: "image",
+    titre: "Les messages de la rue",
+    image: "images/sitio_que_faz_falt.jpeg",
+    texte: "Quand la rue nous rappele l'essentiel.",
   },
   /* 8 */ {
     type: "texte",
@@ -100,20 +104,16 @@ const CADEAUX = [
   },
   /* 11 */ {
     type: "texte",
-    titre: "Rouler",
+    titre: "Velo",
     texte:
-      "Glisser dans une rue calme, l’air frais sur le visage, quelqu’un à côté qui rit.\nCertains bonheurs ont des roulettes.",
-  },
-  /* 12 */ {
-    type: "musique",
-    titre: "Gymnopédie n° 1, Satie",
-    lien: "https://www.youtube.com/results?search_query=Satie+Gymnopedie+1",
-    texte: "todo",
+      "Rouler, l’air frais sur le visage, revoir les memes paysages qui changent toute l'année.\nLe vent qui fait bruit blanc et le cerveau qui reçoit le beau et la divagation.",
   },
   /* 13 */ {
-    type: "texte",
+    type: "image",
     titre: "Le beau des autres",
-    texte: "todo",
+    image: "images/algo_bom.jpeg",
+    texte:
+      "J'aime les gens qui connaissent la valeur des petits gestes, même pour les inconues.",
   },
   /* 14 */ {
     type: "texte",
@@ -129,7 +129,7 @@ const CADEAUX = [
   },
   /* 16 */ {
     type: "texte",
-    titre: "Un défi",
+    titre: "On partage un défi ?",
     texte:
       "Prends le premier livre que tu vois, ouvre une page au hasard, ferme les yeux et pose ton doigt sur un mot. Dessine-le, et si tu en as envie, envoie-le-moi pour que je fasse pareil.",
   },
@@ -143,14 +143,14 @@ const CADEAUX = [
   /* 18 */ {
     type: "texte",
     titre: "Le silence du matin",
-    texte:
-      "Celui d’avant le réveil de la ville.\nIl a quelque chose de précieux.",
+    texte: "Todo",
   },
   /* 19 */ {
     type: "musique",
-    titre: "Suite pour violoncelle n° 1, Bach",
-    lien: "https://www.youtube.com/results?search_query=Bach+suite+violoncelle+1+prelude",
-    texte: "todo",
+    titre: "River, Ibeyi",
+    lien: "https://open.spotify.com/intl-fr/track/0NbYHoDDqCgDmDFOzfLzAK?si=kwmBKZiaSsWTtq6CZx8Q1A&utm_source=copy-link&sci=spotify%3Acard-config%3A0trt2LjPv8zTJlp5OdpNd8&nd=1&dlsi=9a518c32ad364c83&autoplay_ok=1",
+    texte:
+      "Cette voix et les sens que peuvent prendre ce texte. Puis la fin, qaund le fais de pas comprendre nous concentre sur les effets sur le corps",
   },
   /* 20 */ {
     type: "texte",
@@ -161,12 +161,14 @@ const CADEAUX = [
     type: "texte",
     titre: "La nuit la plus longue",
     texte:
-      "C’est le solstice d’hiver.\nÀ partir de demain, chaque jour aura un peu plus de lumière.",
+      "J'aime me rappeler que cette nuit est le point de départ pour les journées qui se rallongent.",
   },
   /* 22 */ {
-    type: "texte",
-    titre: "Fait main",
-    texte: "todo",
+    type: "image",
+    titre: "Les autocollants",
+    image: "images/autocollant.jpeg",
+    texte:
+      "Ce que j'appelle les autocollants, une surprise qui surgit entre deux batiments, au fond d'une rue, comme si ça avait été collé la.",
   },
   /* 23 */ {
     type: "texte",
@@ -175,9 +177,9 @@ const CADEAUX = [
   },
   /* 24 */ {
     type: "musique",
-    titre: "Nocturne op. 9 n° 2, Chopin",
-    lien: "https://www.youtube.com/results?search_query=Chopin+Nocturne+op+9+no+2",
-    texte: "Pour la veille de Noël, un peu de douceur.",
+    titre: "Chega de saudade, Carlos Jobim",
+    lien: "https://open.spotify.com/intl-fr/track/3vNwY4KaBRnJP4G6UBJPZH?si=adf35e7004044101",
+    texte: "Une chanson qui veut mettre fin à la saudade.",
   },
   /* 25 */ {
     type: "video",

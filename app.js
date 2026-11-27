@@ -50,7 +50,6 @@ function rendre() {
   if (jour !== afficheJour) { choisi = jour === 0 ? 0 : Math.min(jour, 25); afficheJour = jour; }
   const vues = lireVues();
   const grille = vueGrille();
-  $('pour').textContent = POUR;
   $('vue-jour').hidden = grille;
   $('vue-grille').hidden = !grille;
   $('lien-vue').textContent = grille ? 'Retour au jour' : 'Toutes les cases';
@@ -238,7 +237,7 @@ function rendreGrille(jour, vues) {
       : 'Patience… La première case s’ouvrira le 1er décembre, dans ' + n + ' jours.';
     b.append(p);
   } else if (jour <= 25) {
-    p.textContent = 'Nous sommes le ' + nomJour(jour) + ' décembre. Le beau du jour t’attend.';
+    p.textContent = 'Nous sommes le ' + nomJour(jour) + ' décembre.';
     const btn = document.createElement('button');
     btn.className = 'bouton'; btn.textContent = 'Ouvrir la case du jour';
     btn.onclick = () => ouvrir(jour);
@@ -297,7 +296,7 @@ function messageDepart(parent, avantDebut) {
   if (avantDebut) {
     const t = document.createElement('p');
     t.className = 'texte';
-    t.textContent = 'Le 1er décembre, le premier partage t’attendra ici. Puis un nouveau chaque jour, jusqu’à Noël.';
+    t.textContent = 'Le premier partage arrive le 1er décembre, puis un nouveau chaque jour, jusqu’à Noël.';
     parent.append(t);
   }
 }
@@ -311,27 +310,56 @@ function ouvrir(j) {
   fermer.onclick = fermerCarte;
   const date = document.createElement('p');
   date.className = 'date-carte'; date.textContent = j === 0 ? 'Case 0' : majuscule(dateLongue(j));
-  carte.append(fermer, date);
+  /* Chevrons vers le jour précédent / suivant, seulement s'ils ont déjà été ouverts
+     (la case Départ est toujours accessible) */
+  const vues = lireVues();
+  const accessible = (k) => k === 0 || (k >= 1 && k <= 25 && k <= jourActuel() && vues.has(k));
+  const actif = document.activeElement;
+  let aFocus = fermer;
+  const fleche = (k, sens) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chevron ' + sens;
+    b.setAttribute('aria-label', (sens === 'prec' ? 'Jour précédent : ' : 'Jour suivant : ') + (k === 0 ? 'départ' : nomJour(k) + ' décembre'));
+    b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="' + (sens === 'prec' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.onclick = () => ouvrir(k);
+    if (actif && actif.classList && actif.classList.contains(sens)) aFocus = b;
+    return b;
+  };
+  if (j - 1 >= 0 && accessible(j - 1)) date.prepend(fleche(j - 1, 'prec'));
+  if (accessible(j + 1) && j + 1 <= 25) date.append(fleche(j + 1, 'suiv'));
+  const focusApres = aFocus;
+  const fili = document.createElement('div');
+  fili.className = 'filigrane';
+  fili.dataset.v = String(j % 3);
+  fili.innerHTML = '<span class="forme f1"></span><span class="forme f2"></span><span class="forme f3"></span>';
+  const zone = document.createElement('div');
+  zone.className = 'filigrane-zone';
+  zone.setAttribute('aria-hidden', 'true');
+  zone.append(fili);
+  carte.append(zone, fermer, date);
   if (j === 0) {
     const h = document.createElement('h2');
     h.id = 'titre-carte'; h.textContent = 'Le départ';
     carte.append(h);
     messageDepart(carte, jourActuel() === 0);
-    dernierFocus = document.activeElement;
-    $('voile').classList.add('visible');
-    document.body.style.overflow = 'hidden';
-    fermer.focus();
+    afficherCarte(focusApres);
     return;
   }
   const h = document.createElement('h2');
   h.id = 'titre-carte'; h.textContent = c.titre;
   carte.append(h);
   contenu(c, carte);
-  dernierFocus = document.activeElement;
+  afficherCarte(focusApres);
+  marquerVue(j);
+}
+function afficherCarte(aFocus) {
+  /* On ne retient l'élément d'origine qu'à la première ouverture (pas en passant d'un jour à l'autre) */
+  if (!$('voile').classList.contains('visible')) dernierFocus = document.activeElement;
   $('voile').classList.add('visible');
   document.body.style.overflow = 'hidden';
-  fermer.focus();
-  marquerVue(j);
+  $('carte').scrollTop = 0;
+  aFocus.focus();
 }
 function fermerCarte() {
   $('voile').classList.remove('visible');
