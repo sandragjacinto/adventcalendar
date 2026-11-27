@@ -185,6 +185,7 @@ const CADEAUX = [
   /* 25 */ {
     type: "texte",
     titre: "Joyeux Noël",
+    image: "images/calin.mp4",
     texte:
       "Vingt-cinq jours de beau partagé. Merci de les avoir ouverts avec moi.\nLe calendrier s’arrête ici, mais le partage, lui, continue.",
   },
