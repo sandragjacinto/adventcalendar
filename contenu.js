@@ -2,7 +2,7 @@
    CONTENU DU CALENDRIER : c’est le seul fichier à modifier.
    =====================================================================
 
-   Chaque jour est une ligne entre { }. Trois types possibles :
+   Chaque jour est une ligne entre { }. Quatre types possibles :
 
    1. Du texte
       { type: 'texte', titre: 'Mon titre', texte: 'Mon message.' },
@@ -32,73 +32,71 @@ const POUR = "Chaque jour, un peu de beau à partager";
 
 const MESSAGE_BIENVENUE =
   "Bienvenue dans ton calendrier de l’Avent du beau.\n\n" +
-  'Du 1er au 25 décembre, je partage avec toi chaque jour quelque chose que je trouve "beau" et qui me font penser à toi : une image, une musique, quelques mots.\n\n' +
-  "Je te l'ai souvent dis, mais je le redis parce qu'il y a des choses qui doivent etre (re)dites. J'ai l'impression d'avoir redécouvert le beau. En moi, mais d'être en capacité de le voir de nouveau partout, depuis toi. Merci";
+  'Du 1er au 25 décembre, je partage avec toi chaque jour quelque chose que je trouve "beau" et qui me fait penser à toi : une image, une musique, quelques mots.\n\n' +
+  "Je te l'ai souvent dit, mais je le redis parce qu'il y a des choses qui doivent être (re)dites. J'ai l'impression d'avoir redécouvert le beau en moi, mais aussi d'être en capacité de le voir de nouveau partout, depuis toi. Merci.";
 
 const CADEAUX = [
   /* 1 */ {
     type: "texte",
     titre: "Põe quanto És no Mínimo que Fazes, de Ricardo Reis",
     texte:
-      "Para ser grande, sê inteiro: nada\n\n" +
+      "Para ser grande, sê inteiro: nada\n" +
       "Teu exagera ou exclui.\n\n" +
-      "Sê todo em cada coisa. Põe quanto és\n\n" +
+      "Sê todo em cada coisa. Põe quanto és\n" +
       "No mínimo que fazes.\n\n" +
-      "Assim em cada lago a lua toda\n\n" +
-      "Brilha, porque alta vive\n\n",
+      "Assim em cada lago a lua toda\n" +
+      "Brilha, porque alta vive\n",
   },
   /* 2 */ {
     type: "texte",
     titre: "L’heure dorée",
     texte:
-      "Vers 16 h en ce moment, je suis frappée tous les jours par le soleil bas qui rend tout doré : les façades, les visages, même les trottoirs.",
+      "Je suis frappée tous les jours par le soleil bas qui rend tout doré : les façades, les visages, même les trottoirs.\nJe relève la tête et inspire ce froid et ce beau.",
   },
   /* 3 */ {
     type: "image",
     titre: "Des formes et des couleurs",
     image: "images/rocher_3.jpeg",
-    texte: "Pour commencer la journée en douceur.",
+    texte: 'De la texture et de la couleur, cette photo prise "chez moi".',
   },
   /* 4 */ {
     type: "texte",
     titre: "Un mot",
     texte:
-      "Un mot que je trouve beau : Crepusculo. Il marche en français aussi. C'est un mot qui crépite un peu comme les bruit du bois dans une cheminée.",
+      "Un mot que je trouve beau : Crepúsculo. Il marche en français aussi. C'est un mot qui crépite un peu comme le bruit du bois dans une cheminée.",
   },
   /* 5 */ {
     type: "musique",
     titre: "Chega de saudade, Carlos Jobim",
     lien: "https://open.spotify.com/intl-fr/track/3vNwY4KaBRnJP4G6UBJPZH?si=adf35e7004044101",
-    texte: "Une chanson qui veut mettre fin a la saudade.",
+    texte: "Une chanson qui veut mettre fin à la saudade.",
   },
   /* 6 */ {
     type: "texte",
     titre: "À ton tour",
-    texte:
-      "Trouve une chose belle sur ton chemin aujourd’hui, prends-la en photo et envoie-la-moi.\nLe partage marche dans les deux sens.",
+    texte: "todo",
   },
   /* 7 */ {
     type: "texte",
     titre: "Les choses simples",
-    texte:
-      "Le bruit d’une bouilloire, le pain chaud, un pull qui sort tout juste du sèche-linge.\nLe beau se cache aussi dans le banal.",
+    texte: "todo",
   },
   /* 8 */ {
     type: "texte",
     titre: "Le ciel d’hiver",
-    texte:
-      "En hiver, le ciel est plus bas, plus doux, plus changeant.\nLève la tête aujourd’hui : il ne sera plus jamais exactement le même.",
+    texte: "todo",
   },
   /* 9 */ {
     type: "texte",
     titre: "Un geste",
-    texte: "",
+    texte: "todo",
   },
   /* 10 */ {
     type: "image",
     titre: "",
     image: "images/mer_1.jpeg",
-    texte: "",
+    texte:
+      "Cet endroit en Algarve et l'intensité de ce bleu, qui pourrait n'avoir ni fond ni fin.",
   },
   /* 11 */ {
     type: "texte",
@@ -110,31 +108,30 @@ const CADEAUX = [
     type: "musique",
     titre: "Gymnopédie n° 1, Satie",
     lien: "https://www.youtube.com/results?search_query=Satie+Gymnopedie+1",
-    texte:
-      "Une musique de plus de cent ans qui sonne toujours comme un dimanche matin.",
+    texte: "todo",
   },
   /* 13 */ {
     type: "texte",
     titre: "Le beau des autres",
-    texte: "",
+    texte: "todo",
   },
   /* 14 */ {
     type: "texte",
     titre: "Les fenêtres allumées",
     texte:
-      "J'aime prendre le metro 2, les metros qui sortent de terre, surtout le soir quand les appartements sont allumés et que l'on aperçoit des bouts de vies pour quelques instants.",
+      "J'aime prendre le métro 2, les métros qui sortent de terre, surtout le soir quand les appartements sont allumés et que l'on aperçoit des bouts de vies pour quelques instants.",
   },
   /* 15 */ {
     type: "texte",
     titre: "Fun fact",
     texte:
-      "Petite, tous les mois de décembre on prennait la voiture et mes parents roulais sans s'arreter jusqu'à toulouse. On avait une voiture 9 places, une banquette pour mon frere et une pour moi. Autant je detestait la voiture, autant j'ai un souvenir doux de cette sensation d'être allongée sur ma banquete et voir les lumieres défiler et la sensation des pieds en chaussetes qui se posent sur le tapis de la voiture.",
+      "Petite, tous les mois de décembre, on prenait la voiture et mes parents roulaient sans s'arrêter jusqu'à Toulouse. On avait une voiture 9 places, une banquette pour mon frère et une pour moi. Autant je détestais la voiture, autant j'ai un souvenir doux de cette sensation d'être allongée sur ma banquette et de voir les lumières défiler, et de la sensation des pieds en chaussettes qui se posent sur le tapis de la voiture.",
   },
   /* 16 */ {
     type: "texte",
-    titre: "Un défis",
+    titre: "Un défi",
     texte:
-      "Prends le premier livre que tu vois, ouvre une page au hasard, ferme les yeux et pose ton doigt sur un mot. Dessine-le, et si tu as envie, envoie le moi pour que je fasse pareil.",
+      "Prends le premier livre que tu vois, ouvre une page au hasard, ferme les yeux et pose ton doigt sur un mot. Dessine-le, et si tu en as envie, envoie-le-moi pour que je fasse pareil.",
   },
   /* 17 */ {
     type: "image",
@@ -153,13 +150,12 @@ const CADEAUX = [
     type: "musique",
     titre: "Suite pour violoncelle n° 1, Bach",
     lien: "https://www.youtube.com/results?search_query=Bach+suite+violoncelle+1+prelude",
-    texte: "Un seul instrument, et pourtant tout y est.",
+    texte: "todo",
   },
   /* 20 */ {
     type: "texte",
     titre: "Les gens",
-    texte:
-      "Ce qu’il y a de plus beau, souvent, ce sont les gens.\nPense à trois personnes qui rendent ta vie plus belle. Tu fais partie des miennes.",
+    texte: "todo",
   },
   /* 21 */ {
     type: "texte",
@@ -170,14 +166,12 @@ const CADEAUX = [
   /* 22 */ {
     type: "texte",
     titre: "Fait main",
-    texte:
-      "Une soupe, un dessin, un mot écrit à la main.\nFabriquer quelque chose soi-même, c’est créer du beau.",
+    texte: "todo",
   },
   /* 23 */ {
     type: "texte",
     titre: "Presque",
-    texte:
-      "Plus que deux cases.\nPrends le temps de revoir celles d’avant : laquelle as-tu préférée ?",
+    texte: "todo",
   },
   /* 24 */ {
     type: "musique",
@@ -190,6 +184,6 @@ const CADEAUX = [
     titre: "Joyeux Noël",
     video: "images/calin.mp4",
     texte:
-      "Vingt-cinq jours de beau partagé. Merci de les avoir ouverts avec moi.\nLe calendrier s’arrête ici, mais le partage, lui, continue.",
+      "J'ai pris beaucoup de plaisir à faire ce calendrier, et j'espère du plus profond de moi qu'il t'a fait plaisir.\nJe te laisse avec ce câlin et la sensation qui va avec. Merci.",
   },
 ];

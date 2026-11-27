@@ -47,7 +47,7 @@ let vientDOuvrir = false;
 
 function rendre() {
   const jour = jourActuel();
-  if (jour !== afficheJour) { choisi = jour === 0 ? null : Math.min(jour, 25); afficheJour = jour; }
+  if (jour !== afficheJour) { choisi = jour === 0 ? 0 : Math.min(jour, 25); afficheJour = jour; }
   const vues = lireVues();
   const grille = vueGrille();
   $('pour').textContent = POUR;
@@ -157,14 +157,21 @@ function rendreJour(jour, vues) {
   cadeau.classList.toggle('revele', vientDOuvrir);
   vientDOuvrir = false;
 
-  if (jour === 0) {
-    const n = joursAvantDebut();
+  if (choisi === 0) {
+    /* Case « Départ » : le message de bienvenue, visible à tout moment */
     $('scene').dataset.v = '0';
-    $('gros').textContent = n;
-    $('mois').textContent = n === 1 ? 'jour avant le début' : 'jours avant le début';
-    $('cad-date').textContent = 'Bientôt';
-    $('cad-titre').textContent = 'Patience…';
-    contenu({ type: 'texte', texte: 'Le 1er décembre, le premier partage t’attendra ici. Puis un nouveau chaque jour, jusqu’à Noël.' }, corps);
+    if (jour === 0) {
+      const n = joursAvantDebut();
+      $('gros').textContent = n;
+      $('mois').textContent = n === 1 ? 'jour avant le début' : 'jours avant le début';
+      $('cad-date').textContent = 'Bientôt';
+    } else {
+      $('gros').textContent = '0';
+      $('mois').textContent = 'départ';
+      $('cad-date').textContent = 'Case 0';
+    }
+    $('cad-titre').textContent = 'Le départ';
+    messageDepart(corps, jour === 0);
     $('cad-ouvrir').hidden = true;
   } else {
     const j = choisi;
@@ -197,6 +204,14 @@ function rendreJour(jour, vues) {
 
   const f = $('frise');
   f.innerHTML = '';
+  const d = document.createElement('button');
+  d.type = 'button';
+  d.className = 'puce depart';
+  d.textContent = '0';
+  d.setAttribute('aria-label', 'Départ : le message de bienvenue');
+  if (choisi === 0) { d.classList.add('choisie'); d.setAttribute('aria-current', 'date'); }
+  d.onclick = () => { choisi = 0; rendre(); };
+  f.append(d);
   for (let j = 1; j <= 25; j++) {
     const dispo = jour >= j;
     const b = document.createElement('button');
@@ -240,6 +255,14 @@ function rendreGrille(jour, vues) {
 
   const g = $('grille');
   g.innerHTML = '';
+  const dep = document.createElement('button');
+  dep.className = 'porte depart';
+  dep.setAttribute('aria-label', 'Départ : le message de bienvenue');
+  const ds = document.createElement('span');
+  ds.className = 'num'; ds.textContent = 'Départ';
+  dep.append(ds);
+  dep.onclick = () => ouvrir(0);
+  g.append(dep);
   for (let j = 1; j <= 25; j++) {
     const ouverte = jour >= j;
     const btn = document.createElement('button');
@@ -272,6 +295,18 @@ function toast(msg) {
 }
 
 let dernierFocus = null;
+function messageDepart(parent, avantDebut) {
+  const intro = document.createElement('p');
+  intro.className = 'intro'; intro.textContent = MESSAGE_BIENVENUE;
+  parent.append(intro);
+  if (avantDebut) {
+    const t = document.createElement('p');
+    t.className = 'texte';
+    t.textContent = 'Le 1er décembre, le premier partage t’attendra ici. Puis un nouveau chaque jour, jusqu’à Noël.';
+    parent.append(t);
+  }
+}
+
 function ouvrir(j) {
   const c = CADEAUX[j - 1];
   const carte = $('carte');
@@ -280,8 +315,19 @@ function ouvrir(j) {
   fermer.className = 'fermer'; fermer.setAttribute('aria-label', 'Fermer'); fermer.textContent = '×';
   fermer.onclick = fermerCarte;
   const date = document.createElement('p');
-  date.className = 'date-carte'; date.textContent = majuscule(dateLongue(j));
+  date.className = 'date-carte'; date.textContent = j === 0 ? 'Case 0' : majuscule(dateLongue(j));
   carte.append(fermer, date);
+  if (j === 0) {
+    const h = document.createElement('h2');
+    h.id = 'titre-carte'; h.textContent = 'Le départ';
+    carte.append(h);
+    messageDepart(carte, jourActuel() === 0);
+    dernierFocus = document.activeElement;
+    $('voile').classList.add('visible');
+    document.body.style.overflow = 'hidden';
+    fermer.focus();
+    return;
+  }
   if (j === 1) {
     const intro = document.createElement('p');
     intro.className = 'intro'; intro.textContent = MESSAGE_BIENVENUE;
