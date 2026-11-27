@@ -99,6 +99,24 @@ function contenu(c, parent) {
     fig.append(img);
     parent.append(fig);
     if (c.texte) parent.append(p('legende', c.texte));
+  } else if (c.type === 'video' && c.video) {
+    /* Vidéo qui se lit comme un GIF : automatique, en boucle, sans son */
+    const fig = document.createElement('figure');
+    fig.className = 'media';
+    const v = document.createElement('video');
+    v.muted = true;
+    v.setAttribute('muted', '');
+    v.autoplay = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.preload = 'auto';
+    v.setAttribute('aria-label', c.alt || c.titre || '');
+    v.onerror = () => fig.replaceChildren(p('manquant', 'Vidéo introuvable : ' + c.video + '. Vérifie le nom du fichier (majuscules comprises).'));
+    v.src = c.video;
+    fig.append(v);
+    parent.append(fig);
+    if (c.texte) parent.append(p('legende', c.texte));
   } else if (c.texte) {
     parent.append(p('texte', c.texte));
   }

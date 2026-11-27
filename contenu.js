@@ -14,6 +14,9 @@
       directement dans la page ; pour les autres sites, un bouton s’affiche)
       { type: 'musique', titre: 'Mon titre', lien: 'https://open.spotify.com/track/...', texte: 'Pourquoi je l’aime.' },
 
+   4. Une vidéo qui tourne en boucle comme un GIF, sans son (fichier .mp4 dans images/)
+      { type: 'video', titre: 'Mon titre', video: 'images/ma-video.mp4', texte: 'Légende facultative.' },
+
    Facultatif sur n’importe quel jour : un lien avec un bouton
       lien: 'https://...', bouton: 'Voir l’expo'
 
@@ -183,9 +186,9 @@ const CADEAUX = [
     texte: "Pour la veille de Noël, un peu de douceur.",
   },
   /* 25 */ {
-    type: "texte",
+    type: "video",
     titre: "Joyeux Noël",
-    image: "images/calin.mp4",
+    video: "images/calin.mp4",
     texte:
       "Vingt-cinq jours de beau partagé. Merci de les avoir ouverts avec moi.\nLe calendrier s’arrête ici, mais le partage, lui, continue.",
   },
