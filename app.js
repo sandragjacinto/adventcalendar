@@ -171,6 +171,7 @@ function rendreJour(jour, vues) {
       $('cad-date').textContent = 'Case 0';
     }
     $('cad-titre').textContent = 'Le départ';
+    $('cad-titre').hidden = false;
     messageDepart(corps, jour === 0);
     $('cad-ouvrir').hidden = true;
   } else {
@@ -181,21 +182,15 @@ function rendreJour(jour, vues) {
     $('mois').textContent = 'décembre';
     $('cad-date').textContent = j === jour ? 'Aujourd’hui, ' + dateLongue(j) : majuscule(dateLongue(j));
 
-    if (j === 1) {
-      const intro = document.createElement('p');
-      intro.className = 'intro'; intro.textContent = MESSAGE_BIENVENUE;
-      corps.append(intro);
-    }
     if (vues.has(j)) {
       $('cad-titre').textContent = c.titre;
+      $('cad-titre').hidden = false;
       contenu(c, corps);
       $('cad-ouvrir').hidden = true;
     } else {
-      $('cad-titre').textContent = j === jour ? 'Le beau du jour' : 'Un peu de beau t’attend';
-      const t = document.createElement('p');
-      t.className = 'texte';
-      t.textContent = j === 1 ? 'Le tout premier partage est juste là.' : 'Il n’attend plus que toi.';
-      corps.append(t);
+      /* Case pas encore ouverte : juste la date et le bouton « Découvrir » */
+      $('cad-titre').textContent = '';
+      $('cad-titre').hidden = true;
       const b = $('cad-ouvrir');
       b.hidden = false;
       b.onclick = () => { marquerVue(j); vientDOuvrir = true; rendre(); };
@@ -327,11 +322,6 @@ function ouvrir(j) {
     document.body.style.overflow = 'hidden';
     fermer.focus();
     return;
-  }
-  if (j === 1) {
-    const intro = document.createElement('p');
-    intro.className = 'intro'; intro.textContent = MESSAGE_BIENVENUE;
-    carte.append(intro);
   }
   const h = document.createElement('h2');
   h.id = 'titre-carte'; h.textContent = c.titre;

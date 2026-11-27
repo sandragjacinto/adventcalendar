@@ -1,10 +1,10 @@
 :root {
-  --bg: #fdf1f4; --surface: #ffffff; --ink: #22356a; --muted: #6b77a0;
+  --bg: #eaf3fc; --surface: #ffffff; --ink: #22356a; --muted: #6b77a0;
   --kraft: #ffd34f; --kraft-dark: #f2b928; --kraft-ink: #22356a;
   --rose: #f7b3c8; --rose-dark: #ea8fac; --bleu: #a9d0f5; --bleu-dark: #7fb3e6;
   --f-jaune: #ffd45a; --f-rose: #f6a9c2; --f-bleu: #9cc7f2; --num: #22356a;
   --open: #fff6dc; --seal: #e04f7c; --seal-ink: #ffffff; --gold: #3d8be0;
-  --line: #f1cbd7; --overlay: rgba(34, 53, 106, .45); --shadow: rgba(200, 90, 130, .18);
+  --line: #c9dcf1; --overlay: rgba(34, 53, 106, .45); --shadow: rgba(60, 110, 180, .18);
   color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
