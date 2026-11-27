@@ -31,7 +31,7 @@ const ANNEE = 2026;
 const POUR = "Chaque jour, un peu de beau à partager";
 
 const MESSAGE_BIENVENUE =
-  "Bienvenue dans ton calendrier de l’Avent du beau.\n\n" +
+  "Salut Julie <3 \n.Bienvenue dans ton calendrier de l’Avent du beau.\n\n" +
   'Du 1er au 25 décembre, je partage avec toi chaque jour quelque chose que je trouve "beau" et qui me fait penser à toi : une image, une musique, quelques mots.\n\n' +
   "Je te l'ai souvent dit, mais je le redis parce qu'il y a des choses qui doivent être (re)dites. J'ai l'impression d'avoir redécouvert le beau en moi, mais aussi d'être en capacité de le voir de nouveau partout, depuis toi. Merci.";
 
