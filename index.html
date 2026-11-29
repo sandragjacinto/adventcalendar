@@ -1,53 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Calendrier de l’Avent du beau</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='42' cy='42' r='34' fill='%23ffd45a'/><rect x='52' y='50' width='40' height='44' fill='%239cc7f2'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="page">
-  <header class="haut">
-    <div>
-      <h1>Calendrier de l’Avent du beau</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Calendrier de l’Avent du beau</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='42' cy='42' r='34' fill='%23ffd000'/><rect x='52' y='50' width='40' height='44' fill='%238a4dff'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gloock&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="haut">
+        <div>
+          <h1>Ton Calendrier de l’Avent</h1>
+        </div>
+        <button type="button" class="lien" id="lien-vue">
+          Toutes les cases
+        </button>
+      </header>
+
+      <main id="vue-jour">
+        <section class="jour">
+          <div class="scene" id="scene" data-v="0" aria-hidden="true">
+            <span class="forme f1"></span><span class="forme f2"></span
+            ><span class="forme f3"></span>
+            <div class="date-geante">
+              <span class="gros" id="gros"></span
+              ><span class="mois" id="mois"></span>
+            </div>
+          </div>
+          <article class="cadeau" id="cadeau" aria-live="polite">
+            <p class="surtitre" id="cad-date"></p>
+            <h2 id="cad-titre"></h2>
+            <div id="cad-corps"></div>
+            <button type="button" class="bouton" id="cad-ouvrir">
+              Découvrir
+            </button>
+            <nav
+              class="pied-jour"
+              id="pied-jour"
+              aria-label="Jour précédent ou suivant"
+            ></nav>
+          </article>
+        </section>
+        <p class="frise-titre">Revoir un autre jour</p>
+        <nav class="frise" id="frise" aria-label="Les 25 jours"></nav>
+      </main>
+
+      <main id="vue-grille" class="grille-vue" hidden>
+        <section class="bandeau" id="bandeau" aria-live="polite"></section>
+        <section
+          class="grille"
+          id="grille"
+          aria-label="Les 25 cases du calendrier"
+        ></section>
+      </main>
     </div>
-    <button type="button" class="lien" id="lien-vue">Toutes les cases</button>
-  </header>
 
-  <main id="vue-jour">
-    <section class="jour">
-      <div class="scene" id="scene" data-v="0" aria-hidden="true">
-        <span class="forme f1"></span><span class="forme f2"></span><span class="forme f3"></span>
-        <div class="date-geante"><span class="gros" id="gros"></span><span class="mois" id="mois"></span></div>
-      </div>
-      <article class="cadeau" id="cadeau" aria-live="polite">
-        <p class="surtitre" id="cad-date"></p>
-        <h2 id="cad-titre"></h2>
-        <div id="cad-corps"></div>
-        <button type="button" class="bouton" id="cad-ouvrir">Découvrir</button>
-      </article>
-    </section>
-    <p class="frise-titre">Revoir un autre jour</p>
-    <nav class="frise" id="frise" aria-label="Les 25 jours"></nav>
-  </main>
+    <div
+      class="voile"
+      id="voile"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titre-carte"
+    >
+      <article class="carte" id="carte"></article>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
 
-  <main id="vue-grille" class="grille-vue" hidden>
-    <section class="bandeau" id="bandeau" aria-live="polite"></section>
-    <section class="grille" id="grille" aria-label="Les 25 cases du calendrier"></section>
-  </main>
-</div>
-
-<div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="titre-carte">
-  <article class="carte" id="carte"></article>
-</div>
-<div class="toast" id="toast" role="status"></div>
-
-<script src="contenu.js"></script>
-<script src="app.js"></script>
-</body>
+    <script src="contenu.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>

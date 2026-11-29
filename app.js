@@ -2,7 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const CLE_VUES = 'avent-' + ANNEE + '-vues';
-const COULEURS = ['c-jaune', 'c-rose', 'c-bleu'];
+const COULEURS = ['c-jaune', 'c-rose', 'c-bleu', 'c-pale'];
 
 function lireVues() {
   try { return new Set(JSON.parse(localStorage.getItem(CLE_VUES) || '[]')); } catch (e) { return new Set(); }
@@ -41,7 +41,17 @@ function dateLongue(j) {
 }
 const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/* Un jour voisin n'est proposé que s'il a déjà été ouvert (la case Départ est toujours accessible) */
+function accessible(k, vues) {
+  return k === 0 || (k >= 1 && k <= 25 && k <= jourActuel() && vues.has(k));
+}
+function svgChevron(sens) {
+  return '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="' + (sens === 'prec' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+const nomCourt = (k) => (k === 0 ? 'départ' : nomJour(k) + ' décembre');
+
 let afficheJour = -1;
+let focusPied = null;
 let choisi = null;
 let vientDOuvrir = false;
 
@@ -210,7 +220,7 @@ function rendreJour(jour, vues) {
     const dispo = jour >= j;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'puce ' + COULEURS[(j - 1) % 3];
+    b.className = 'puce ' + COULEURS[(j - 1) % COULEURS.length];
     b.textContent = j;
     if (!dispo) b.classList.add('future');
     else if (!vues.has(j)) b.classList.add('nouvelle');
@@ -224,6 +234,33 @@ function rendreJour(jour, vues) {
   }
   const sel = f.querySelector('.choisie');
   if (sel && f.scrollWidth > f.clientWidth) f.scrollLeft = sel.offsetLeft - f.clientWidth / 2 + sel.offsetWidth / 2;
+
+  /* En bas du jour : aller au jour précédent / suivant, mêmes règles que dans la vue grille */
+  const pied = $('pied-jour');
+  pied.innerHTML = '';
+  const pas = (k, sens) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pas ' + sens;
+    b.setAttribute('aria-label', (sens === 'prec' ? 'Jour précédent : ' : 'Jour suivant : ') + nomCourt(k));
+    const ch = '<span class="chevron" aria-hidden="true">' + svgChevron(sens) + '</span>';
+    const txt = '<span>' + majuscule(nomCourt(k)) + '</span>';
+    b.innerHTML = sens === 'prec' ? ch + txt : txt + ch;
+    b.onclick = () => {
+      choisi = k; focusPied = sens; rendre();
+      const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: doux ? 'smooth' : 'auto' });
+    };
+    return b;
+  };
+  if (choisi - 1 >= 0 && accessible(choisi - 1, vues)) pied.append(pas(choisi - 1, 'prec'));
+  if (choisi + 1 <= 25 && accessible(choisi + 1, vues)) pied.append(pas(choisi + 1, 'suiv'));
+  pied.hidden = !pied.children.length;
+  if (focusPied) {
+    const cible = pied.querySelector('.' + focusPied) || pied.querySelector('.pas');
+    if (cible) cible.focus({ preventScroll: true });
+    focusPied = null;
+  }
 }
 
 function rendreGrille(jour, vues) {
@@ -260,7 +297,7 @@ function rendreGrille(jour, vues) {
   for (let j = 1; j <= 25; j++) {
     const ouverte = jour >= j;
     const btn = document.createElement('button');
-    btn.className = 'porte ' + COULEURS[(j - 1) % 3];
+    btn.className = 'porte ' + COULEURS[(j - 1) % COULEURS.length];
     if (!ouverte) btn.classList.add('verrouillee');
     if (ouverte && vues.has(j)) btn.classList.add('vue');
     if (j === jour) btn.classList.add('aujourdhui');
@@ -310,24 +347,22 @@ function ouvrir(j) {
   fermer.onclick = fermerCarte;
   const date = document.createElement('p');
   date.className = 'date-carte'; date.textContent = j === 0 ? 'Case 0' : majuscule(dateLongue(j));
-  /* Chevrons vers le jour précédent / suivant, seulement s'ils ont déjà été ouverts
-     (la case Départ est toujours accessible) */
+  /* Chevrons vers le jour précédent / suivant, seulement s'ils ont déjà été ouverts */
   const vues = lireVues();
-  const accessible = (k) => k === 0 || (k >= 1 && k <= 25 && k <= jourActuel() && vues.has(k));
   const actif = document.activeElement;
   let aFocus = fermer;
   const fleche = (k, sens) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chevron ' + sens;
-    b.setAttribute('aria-label', (sens === 'prec' ? 'Jour précédent : ' : 'Jour suivant : ') + (k === 0 ? 'départ' : nomJour(k) + ' décembre'));
-    b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="' + (sens === 'prec' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.setAttribute('aria-label', (sens === 'prec' ? 'Jour précédent : ' : 'Jour suivant : ') + nomCourt(k));
+    b.innerHTML = svgChevron(sens);
     b.onclick = () => ouvrir(k);
     if (actif && actif.classList && actif.classList.contains(sens)) aFocus = b;
     return b;
   };
-  if (j - 1 >= 0 && accessible(j - 1)) date.prepend(fleche(j - 1, 'prec'));
-  if (accessible(j + 1) && j + 1 <= 25) date.append(fleche(j + 1, 'suiv'));
+  if (j - 1 >= 0 && accessible(j - 1, vues)) date.prepend(fleche(j - 1, 'prec'));
+  if (j + 1 <= 25 && accessible(j + 1, vues)) date.append(fleche(j + 1, 'suiv'));
   const focusApres = aFocus;
   const fili = document.createElement('div');
   fili.className = 'filigrane';

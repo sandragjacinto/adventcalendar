@@ -29,14 +29,14 @@
 const ANNEE = 2026;
 
 const MESSAGE_BIENVENUE =
-  "Salut Julie <3\nBienvenue dans ton calendrier de l’Avent du beau.\n\n" +
+  "Salut Julie <3\nBienvenue dans ton calendrier de l’Avent.\n\n" +
   'Du 1er au 25 décembre, je partage avec toi chaque jour quelque chose que je trouve "beau" et qui me fait penser à toi : une image, une musique, quelques mots.\n\n' +
   "Je te l'ai souvent dit, mais je le redis parce qu'il y a des choses qui doivent être (re)dites. J'ai l'impression d'avoir redécouvert le beau en moi, mais aussi d'être en capacité de le voir de nouveau partout, depuis toi. Merci.";
 
 const CADEAUX = [
   /* 1 */ {
     type: "texte",
-    titre: "Põe quanto És no Mínimo que Fazes, de Ricardo Reis",
+    titre: "Para ser grande, sê inteiro: nada, de Ricardo Reis",
     texte:
       "Para ser grande, sê inteiro: nada\n" +
       "Teu exagera ou exclui.\n\n" +
@@ -49,7 +49,7 @@ const CADEAUX = [
     type: "musique",
     titre: "La Vita, Beverly Glenn-Copeland",
     lien: "https://open.spotify.com/track/5967j43Fh9iAzscfmxipk8?si=SSWJb4bPRraSLTyJK6cXAw&utm_source=whatsapp&sci=spotify%3Acard-config%3A1blRs6uEMZMBdORRqBGPiJ",
-    texte: "Envoutant, a écouter et laisser le coeur battre le rythme.",
+    texte: "Envoûtant, à écouter et laisser le cœur battre le rythme.",
   },
   /* 3 */ {
     type: "image",
@@ -64,56 +64,63 @@ const CADEAUX = [
       "Je suis frappée tous les jours par le soleil bas qui rend tout doré : les façades, les visages, les trottoirs.\nJe relève la tête et inspire ce froid et ce beau.",
   },
   /* 5 */ {
+    type: "image",
+    titre: "Le ciel aujourd'hui",
+    image: "images/hiver_nevoeiro.jpg",
+    texte:
+      'Le brouillard qui laisse deviner les immeubles. Les bâtiments, "la tête dans les nuages"',
+  },
+  /* 6 */ {
+    type: "musique",
+    titre: "The return to innocence lost, The Roots",
+    lien: "https://open.spotify.com/intl-fr/track/4LopXpYv1Kz38jK1u4tVa3?si=2f90cce904cf4599",
+    texte: "Ce titre et la poésie spoken words par la suite.",
+  },
+  /* 7 */ {
+    type: "image",
+    titre: "La mélancolie",
+    image: "images/upside_down.jpeg",
+    texte:
+      "Oui, je trouve la mélancolie belle, elle fait partie de ces émotions qui rappellent l'importance des choses",
+  },
+  /* 8 */ {
     type: "texte",
     titre: "Un mot",
     texte:
       "Un mot que je trouve beau : Crepúsculo. Il marche en français aussi. C'est un mot qui crépite un peu comme le bruit du bois dans une cheminée.",
   },
-  /* 6 */ {
-    type: "texte",
-    titre: "À ton tour",
-    texte: "todo",
-  },
-  /* 7 */ {
-    type: "texte",
-    titre: "Les choses simples",
-    texte: "todo",
-  },
-  /* 12 */ {
+  /* 9 */ {
     type: "image",
     titre: "Les messages de la rue",
     image: "images/sitio_que_faz_falt.jpeg",
-    texte: "Quand la rue nous rappele l'essentiel.",
-  },
-  /* 8 */ {
-    type: "texte",
-    titre: "Le ciel d’hiver",
-    texte: "todo",
-  },
-  /* 9 */ {
-    type: "texte",
-    titre: "Un geste",
-    texte: "todo",
+    texte: "Quand la rue nous rappelle l'essentiel.",
   },
   /* 10 */ {
+    type: "texte",
+    titre: "Vélo",
+    texte:
+      "Rouler, l’air frais sur le visage, revoir les mêmes paysages qui changent toute l'année.\nLe vent qui fait bruit blanc et le cerveau qui reçoit le beau et la divagation.",
+  },
+  /* 11 */ {
     type: "image",
-    titre: "",
+    titre: "L'eau",
     image: "images/mer_1.jpeg",
     texte:
       "Cet endroit en Algarve et l'intensité de ce bleu, qui pourrait n'avoir ni fond ni fin.",
   },
-  /* 11 */ {
-    type: "texte",
-    titre: "Velo",
+  /* 12 */ {
+    type: "musique",
+    titre: "River, Ibeyi",
+    lien: "https://open.spotify.com/intl-fr/track/0NbYHoDDqCgDmDFOzfLzAK?si=kwmBKZiaSsWTtq6CZx8Q1A&utm_source=copy-link&sci=spotify%3Acard-config%3A0trt2LjPv8zTJlp5OdpNd8&nd=1&dlsi=9a518c32ad364c83&autoplay_ok=1",
     texte:
-      "Rouler, l’air frais sur le visage, revoir les memes paysages qui changent toute l'année.\nLe vent qui fait bruit blanc et le cerveau qui reçoit le beau et la divagation.",
+      "Cette voix et les sens que peut prendre ce texte. Puis la fin, quand le fait de pas comprendre nous concentre sur les effets sur le corps",
   },
   /* 13 */ {
     type: "image",
-    titre: "Le beau des autres",
-    image: "images/algo_bom.jpeg",
+    titre: "L'humour",
+    image: "images/humour.jpg",
     texte:
-      "J'aime les gens qui connaissent la valeur des petits gestes, même pour les inconues.",
+      "L'humour comme source de vérité. L'autodérision. L'humour qui s'exprime partout. La moquerie avec tendresse.",
   },
   /* 14 */ {
     type: "texte",
@@ -122,16 +129,17 @@ const CADEAUX = [
       "J'aime prendre le métro 2, les métros qui sortent de terre, surtout le soir quand les appartements sont allumés et que l'on aperçoit des bouts de vies pour quelques instants.",
   },
   /* 15 */ {
+    type: "image",
+    titre: "Le beau des autres",
+    image: "images/algo_bom.jpeg",
+    texte:
+      "J'aime les gens qui connaissent la valeur des petits gestes, même pour les inconnues.",
+  },
+  /* 16 */ {
     type: "texte",
     titre: "Fun fact",
     texte:
       "Petite, tous les mois de décembre, on prenait la voiture et mes parents roulaient sans s'arrêter jusqu'à Toulouse. On avait une voiture 9 places, une banquette pour mon frère et une pour moi. Autant je détestais la voiture, autant j'ai un souvenir doux de cette sensation d'être allongée sur ma banquette et de voir les lumières défiler, et de la sensation des pieds en chaussettes qui se posent sur le tapis de la voiture.",
-  },
-  /* 16 */ {
-    type: "texte",
-    titre: "On partage un défi ?",
-    texte:
-      "Prends le premier livre que tu vois, ouvre une page au hasard, ferme les yeux et pose ton doigt sur un mot. Dessine-le, et si tu en as envie, envoie-le-moi pour que je fasse pareil.",
   },
   /* 17 */ {
     type: "image",
@@ -142,38 +150,40 @@ const CADEAUX = [
   },
   /* 18 */ {
     type: "texte",
-    titre: "Le silence du matin",
-    texte: "Todo",
+    titre: "On partage un défi ?",
+    texte:
+      "Prends le premier livre que tu vois, ouvre une page au hasard, ferme les yeux et pose ton doigt sur un mot. Dessine-le, et si tu en as envie, envoie-le-moi pour que je fasse pareil.",
   },
   /* 19 */ {
-    type: "musique",
-    titre: "River, Ibeyi",
-    lien: "https://open.spotify.com/intl-fr/track/0NbYHoDDqCgDmDFOzfLzAK?si=kwmBKZiaSsWTtq6CZx8Q1A&utm_source=copy-link&sci=spotify%3Acard-config%3A0trt2LjPv8zTJlp5OdpNd8&nd=1&dlsi=9a518c32ad364c83&autoplay_ok=1",
+    type: "image",
+    titre: "Les magasins de tissus",
+    image: "images/tissus.jpg",
     texte:
-      "Cette voix et les sens que peuvent prendre ce texte. Puis la fin, qaund le fais de pas comprendre nous concentre sur les effets sur le corps",
+      "Souvent étroits, on passe, on touche les tissus, on plonge dans la matière et la couleur. Ils me donnent toujours envie de savoir coudre",
   },
   /* 20 */ {
-    type: "texte",
-    titre: "Les gens",
-    texte: "todo",
+    type: "musique",
+    titre: "Children's Poem, Ursula Rucker",
+    lien: "https://open.spotify.com/intl-fr/track/715jGBwbQAlMWSND4iWyfh?si=4e8635f56e2a4c57",
   },
   /* 21 */ {
     type: "texte",
-    titre: "La nuit la plus longue",
+    titre: "L'hiver",
     texte:
-      "J'aime me rappeler que cette nuit est le point de départ pour les journées qui se rallongent.",
+      "J'aime me rappeler que le début de l'hiver est le point de départ pour les journées qui se rallongent.",
   },
   /* 22 */ {
     type: "image",
     titre: "Les autocollants",
     image: "images/autocollant.jpeg",
     texte:
-      "Ce que j'appelle les autocollants, une surprise qui surgit entre deux batiments, au fond d'une rue, comme si ça avait été collé la.",
+      "Ce que j'appelle les autocollants, une surprise qui surgit entre deux bâtiments, au fond d'une rue, comme si ça avait été collé là.",
   },
   /* 23 */ {
     type: "texte",
-    titre: "Presque",
-    texte: "todo",
+    titre: "Pensée",
+    texte:
+      "Nous sommes à deux jours de Noël, à deux jours de la fin de ce calendrier. De là où je suis (dans le temps, je veux dire) je ne sais pas comment tu vas recevoir ce cadeau. Si tu vas avoir envie de découvrir chaque jour ou si tu vas préférer laisser pour plus tard. Aujourd'hui je te laisse ces quelques mots, car c'est toujours aussi précieux, pour moi, cet espace où on peut se mettre à cœur ouvert et être entière et avoir confiance que l'autre saura lire entre les lignes, dessiner sa limite et recevoir ce qu'elle peut/ sait/ a envie. Précieux de savoir que mon entièreté peut ne pas écraser la tienne.",
   },
   /* 24 */ {
     type: "musique",
