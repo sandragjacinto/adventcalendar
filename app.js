@@ -41,9 +41,9 @@ function dateLongue(j) {
 }
 const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/* Un jour voisin n'est proposé que s'il a déjà été ouvert (la case Départ est toujours accessible) */
-function accessible(k, vues) {
-  return k === 0 || (k >= 1 && k <= 25 && k <= jourActuel() && vues.has(k));
+/* Un jour voisin est proposé dès que sa date est passée ou aujourd'hui (la case Départ est toujours accessible) */
+function accessible(k) {
+  return k === 0 || (k >= 1 && k <= 25 && k <= jourActuel());
 }
 function svgChevron(sens) {
   return '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="' + (sens === 'prec' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -253,8 +253,8 @@ function rendreJour(jour, vues) {
     };
     return b;
   };
-  if (choisi - 1 >= 0 && accessible(choisi - 1, vues)) pied.append(pas(choisi - 1, 'prec'));
-  if (choisi + 1 <= 25 && accessible(choisi + 1, vues)) pied.append(pas(choisi + 1, 'suiv'));
+  if (choisi - 1 >= 0 && accessible(choisi - 1)) pied.append(pas(choisi - 1, 'prec'));
+  if (choisi + 1 <= 25 && accessible(choisi + 1)) pied.append(pas(choisi + 1, 'suiv'));
   pied.hidden = !pied.children.length;
   if (focusPied) {
     const cible = pied.querySelector('.' + focusPied) || pied.querySelector('.pas');
@@ -347,8 +347,7 @@ function ouvrir(j) {
   fermer.onclick = fermerCarte;
   const date = document.createElement('p');
   date.className = 'date-carte'; date.textContent = j === 0 ? 'Case 0' : majuscule(dateLongue(j));
-  /* Chevrons vers le jour précédent / suivant, seulement s'ils ont déjà été ouverts */
-  const vues = lireVues();
+  /* Chevrons vers le jour précédent / suivant, seulement si leur date est atteinte */
   const actif = document.activeElement;
   let aFocus = fermer;
   const fleche = (k, sens) => {
@@ -361,8 +360,8 @@ function ouvrir(j) {
     if (actif && actif.classList && actif.classList.contains(sens)) aFocus = b;
     return b;
   };
-  if (j - 1 >= 0 && accessible(j - 1, vues)) date.prepend(fleche(j - 1, 'prec'));
-  if (j + 1 <= 25 && accessible(j + 1, vues)) date.append(fleche(j + 1, 'suiv'));
+  if (j - 1 >= 0 && accessible(j - 1)) date.prepend(fleche(j - 1, 'prec'));
+  if (j + 1 <= 25 && accessible(j + 1)) date.append(fleche(j + 1, 'suiv'));
   const focusApres = aFocus;
   const fili = document.createElement('div');
   fili.className = 'filigrane';
