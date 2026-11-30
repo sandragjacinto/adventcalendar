@@ -74,20 +74,21 @@ const CADEAUX = [
     type: "musique",
     titre: "The return to innocence lost, The Roots",
     lien: "https://open.spotify.com/intl-fr/track/4LopXpYv1Kz38jK1u4tVa3?si=2f90cce904cf4599",
-    texte: "Ce titre et la poésie spoken words par la suite.",
+    texte:
+      "Ce titre qui m'a fait découvrir Ursula Rucker et la poésie spoken words par la suite.",
   },
   /* 7 */ {
     type: "image",
     titre: "La mélancolie",
     image: "images/upside_down.jpeg",
     texte:
-      "Oui, je trouve la mélancolie belle, elle fait partie de ces émotions qui rappellent l'importance des choses",
+      "Tu le sais, je trouve la mélancolie belle, elle fait partie de ces émotions qui rappellent l'importance des choses",
   },
   /* 8 */ {
     type: "texte",
     titre: "Un mot",
     texte:
-      "Un mot que je trouve beau : Crepúsculo. Il marche en français aussi. C'est un mot qui crépite un peu comme le bruit du bois dans une cheminée.",
+      "Crepúsculo. Il marche en français aussi. C'est un mot qui crépite un peu comme le bruit du bois dans une cheminée.",
   },
   /* 9 */ {
     type: "image",
@@ -159,12 +160,13 @@ const CADEAUX = [
     titre: "Les magasins de tissus",
     image: "images/tissus.jpg",
     texte:
-      "Souvent étroits, on passe, on touche les tissus, on plonge dans la matière et la couleur. Ils me donnent toujours envie de savoir coudre",
+      "Souvent étroits, on passe, on touche les tissus, on plonge dans la matière et la couleur. Ils me donnent toujours envie d'apprendre à coudre",
   },
   /* 20 */ {
     type: "musique",
     titre: "Children's Poem, Ursula Rucker",
     lien: "https://open.spotify.com/intl-fr/track/715jGBwbQAlMWSND4iWyfh?si=4e8635f56e2a4c57",
+    texte: "Avec cet album j'ai découvert le Slam politique.",
   },
   /* 21 */ {
     type: "texte",
@@ -194,7 +196,7 @@ const CADEAUX = [
   /* 25 */ {
     type: "video",
     titre: "Joyeux Noël",
-    video: "images/calin.mp4",
+    video: "images/galaxie_calin_timing.gif",
     texte:
       "J'ai pris beaucoup de plaisir à faire ce calendrier, et j'espère du plus profond de moi qu'il t'a fait plaisir.\nJe te laisse avec ce câlin et la sensation qui va avec. Merci.",
   },
