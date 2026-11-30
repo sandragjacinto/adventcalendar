@@ -194,9 +194,9 @@ const CADEAUX = [
     texte: "Une chanson qui veut mettre fin à la saudade.",
   },
   /* 25 */ {
-    type: "video",
+    type: "image",
     titre: "Joyeux Noël",
-    video: "images/galaxie_calin_timing.gif",
+    image: "images/galaxie_calin_timing.gif",
     texte:
       "J'ai pris beaucoup de plaisir à faire ce calendrier, et j'espère du plus profond de moi qu'il t'a fait plaisir.\nJe te laisse avec ce câlin et la sensation qui va avec. Merci.",
   },
